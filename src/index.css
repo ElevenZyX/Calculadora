@@ -45,14 +45,17 @@ body {
 
 /* Header */
 .app-header h1 {
-  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   margin-bottom: 8px;
+  line-height: 1.2;
 }
 
 .app-header p {
   margin: 0 0 24px;
   color: var(--text-soft);
   max-width: 640px;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  line-height: 1.5;
 }
 
 /* Card principal */
@@ -69,17 +72,6 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
-}
-
-@media (max-width: 768px) {
-  .card {
-    padding: 20px 16px 22px;
-  }
-
-  .columns {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 }
 
 /* Column */
@@ -133,12 +125,13 @@ body {
   background: rgba(15, 23, 42, 0.95);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  padding: 8px 12px;
+  padding: 10px 14px; /* Increased padding for touch targets */
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 1rem; /* Prevent zoom on iOS */
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease,
     background-color 0.15s ease, transform 0.05s ease;
+  width: 100%;
 }
 
 .field input::placeholder {
@@ -258,4 +251,43 @@ body {
   margin-top: 14px;
   font-size: 0.8rem;
   color: var(--text-soft);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 20px 16px 22px;
+    border-radius: 20px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .field-group {
+    /* Keep 2 columns for small fields like % and cost fixed, 
+       but ensure they don't get too squished on very small screens */
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-group {
+    grid-template-columns: 1fr; /* Stack on very small screens */
+  }
+  
+  .summary-values {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .winner {
+    width: 100%;
+    justify-content: center;
+  }
 }
